@@ -1,0 +1,25 @@
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Geospatial processing
+geopandas>=0.13.0
+shapely>=2.0.0
+earthengine-api>=0.1.380
+geemap>=0.30.0
+
+# Machine learning / preprocessing
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Deep learning (LSTM + Attention model)
+tensorflow>=2.13.0
+keras>=2.13.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Notebook environment
+jupyter>=1.0.0
+notebook>=7.0.0
