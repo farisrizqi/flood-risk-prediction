@@ -1,66 +1,66 @@
-# Prediksi Risiko Banjir Kabupaten Kulon Progo Berdasarkan Data Cuaca dan Topografi dengan Metode LSTM
+# Flood Risk Prediction for Kulon Progo Regency Based on Weather and Topography Data Using the LSTM Method
 
-Skripsi — Program Studi S1 Informatika, Fakultas Teknologi Industri, Universitas Ahmad Dahlan.
+Undergraduate Thesis — Bachelor's Degree Program in Informatics, Faculty of Industrial Technology, Universitas Ahmad Dahlan.
 
-**Penulis:** Faris Nur Rizqiawan (NIM: 2200018084)
+**Author:** Faris Nur Rizqiawan (Student ID: 2200018084)
 
-## Deskripsi
+## Description
 
-Penelitian ini membangun model prediksi risiko banjir di Kabupaten Kulon Progo menggunakan arsitektur **Dual-Input Deep Stacked LSTM** yang dioptimasi dengan mekanisme **Enhanced Bahdanau Attention**. Model mengolah fusi data temporal (cuaca) dan spasial (topografi) selama 20 tahun (2006–2025) untuk memprediksi curah hujan pada horizon H+1 hingga H+7, yang kemudian digunakan untuk menghitung skor dan klasifikasi tingkat kerawanan banjir di 85 desa.
+This research builds a flood risk prediction model for Kulon Progo Regency using a **Dual-Input Deep Stacked LSTM** architecture optimized with an **Enhanced Bahdanau Attention** mechanism. The model processes a fusion of temporal (weather) and spatial (topography) data spanning 20 years (2006–2025) to predict rainfall for horizons H+1 through H+7, which is then used to compute a flood risk score and classification for 85 villages.
 
-Sumber data:
-- Data cuaca historis (curah hujan, suhu udara, kelembapan relatif, radiasi matahari) diekstraksi dari **Google Earth Engine (GEE)**.
-- Data topografi (elevasi, slope, jarak terhadap sungai, tata guna lahan) dari **Badan Informasi Geospasial (BIG)**, diproses dengan **QGIS** dan **GeoPandas**.
+Data sources:
+- Historical weather data (rainfall, air temperature, relative humidity, solar radiation) extracted from **Google Earth Engine (GEE)**.
+- Topography data (elevation, slope, distance to river, land use) from Indonesia's **Geospatial Information Agency (BIG)**, processed with **QGIS** and **GeoPandas**.
 
-Model dievaluasi menggunakan metrik MAE, MSE, RMSE, dan MAPE, dengan empat skenario arsitektur yang diuji secara bertahap (LSTM murni → LSTM + Attention → Stacked LSTM + Attention → Deep Stacked LSTM + Enhanced Attention).
+The model is evaluated using MAE, MSE, RMSE, and MAPE metrics, across four architecture scenarios tested progressively (plain LSTM → LSTM + Attention → Stacked LSTM + Attention → Deep Stacked LSTM + Enhanced Attention).
 
-## Hasil Utama
+## Key Results
 
-Model terbaik (Skenario 4 — Deep Stacked LSTM + Enhanced Bahdanau Attention) mencapai:
+The best-performing model (Scenario 4 — Deep Stacked LSTM + Enhanced Bahdanau Attention) achieved:
 
-| Metrik | Nilai |
+| Metric | Value |
 |---|---|
-| MAE | 1.0077 mm/hari |
+| MAE | 1.0077 mm/day |
 | MSE | 4.3332 |
-| RMSE | 2.0816 mm/hari |
+| RMSE | 2.0816 mm/day |
 | MAPE | 11.73% |
 
-Klasifikasi kerawanan banjir di 85 desa:
-- **Sedang**: 62,4% (53 desa)
-- **Rendah**: 15,3% (13 desa)
-- **Tinggi**: 21,2% (18 desa)
-- **Sangat Tinggi**: 1,2% (1 desa — Desa Demen)
+Flood risk classification across 85 villages:
+- **Moderate**: 62.4% (53 villages)
+- **Low**: 15.3% (13 villages)
+- **High**: 21.2% (18 villages)
+- **Very High**: 1.2% (1 village — Demen)
 
-## Alur Penelitian
+## Research Pipeline
 
-1. **Ekstraksi data** — Data cuaca via GEE (CHIRPS, ERA5-Land) dan data topografi via BIG/QGIS/ESA WorldCover.
-2. **Preprocessing** — Pembersihan missing value, penanganan tipe data, parsing tanggal, penanganan outlier/nilai negatif.
-3. **Data fusion** — Penggabungan dataset cuaca dan topografi berdasarkan kunci desa.
-4. **Feature engineering** — Ekstraksi waktu, cyclical encoding, transformasi log1p, fitur lag & rolling mean, normalisasi (MinMaxScaler).
-5. **Pembentukan sequence** — Sliding window untuk data deret waktu, pembagian dataset secara kronologis (train/val/test).
-6. **Pemodelan** — Empat skenario arsitektur LSTM diuji, dilatih dengan Huber Loss dan optimizer Adam, dengan callback EarlyStopping, ModelCheckpoint, dan ReduceLROnPlateau.
-7. **Evaluasi** — Perhitungan metrik MAE/MSE/RMSE/MAPE per horizon (H+1–H+7).
-8. **Scoring & klasifikasi risiko** — Skor risiko banjir per desa dihitung dari kombinasi parameter topografi dan hasil prediksi curah hujan, lalu diklasifikasikan ke dalam kategori kerawanan.
+1. **Data extraction** — Weather data via GEE (CHIRPS, ERA5-Land) and topography data via BIG/QGIS/ESA WorldCover.
+2. **Preprocessing** — Missing value cleaning, data type handling, date parsing, outlier/negative value handling.
+3. **Data fusion** — Merging weather and topography datasets by village key.
+4. **Feature engineering** — Time extraction, cyclical encoding, log1p transformation, lag & rolling mean features, normalization (MinMaxScaler).
+5. **Sequence building** — Sliding window for time series data, chronological train/validation/test split.
+6. **Modeling** — Four LSTM architecture scenarios trained with Huber Loss and the Adam optimizer, using EarlyStopping, ModelCheckpoint, and ReduceLROnPlateau callbacks.
+7. **Evaluation** — MAE/MSE/RMSE/MAPE computed per horizon (H+1–H+7).
+8. **Risk scoring & classification** — A per-village flood risk score is computed from a combination of topography parameters and rainfall predictions, then classified into risk categories.
 
 ## Tech Stack
 
-- **Bahasa pemrograman**: Python
-- **Deep learning**: TensorFlow / Keras (LSTM, Bahdanau Attention custom layer)
+- **Programming language**: Python
+- **Deep learning**: TensorFlow / Keras (LSTM, custom Bahdanau Attention layer)
 - **Data processing**: Pandas, NumPy
-- **Geospasial**: GeoPandas, Google Earth Engine API (GEE), QGIS (eksternal, tidak via pip)
-- **Machine learning utilities**: Scikit-Learn (MinMaxScaler, LabelEncoder), Joblib (menyimpan scaler/encoder)
-- **Visualisasi**: Matplotlib, Seaborn
-- **Environment eksperimen**: Kaggle Notebook (GPU Tesla P100-PCIE-16GB) & Google Colab
-- **Tools pendukung**: Visual Studio Code, Windows 11
+- **Geospatial**: GeoPandas, Google Earth Engine API (GEE), QGIS (external tool, not installed via pip)
+- **Machine learning utilities**: Scikit-Learn (MinMaxScaler, LabelEncoder), Joblib (saving scalers/encoders)
+- **Visualization**: Matplotlib, Seaborn
+- **Experiment environment**: Kaggle Notebook (Tesla P100-PCIE-16GB GPU) & Google Colab
+- **Supporting tools**: Visual Studio Code, Windows 11
 
-## Instalasi
+## Installation
 
 ```bash
-# Clone repository
+# Clone the repository
 git clone <repo-url>
 cd <repo-name>
 
-# (Opsional) buat virtual environment
+# (Optional) create a virtual environment
 python -m venv venv
 source venv/bin/activate    # Windows: venv\Scripts\activate
 
@@ -68,30 +68,30 @@ source venv/bin/activate    # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-> Catatan: Penggunaan Google Earth Engine API (`earthengine-api`) memerlukan autentikasi akun GEE terlebih dahulu dengan menjalankan `earthengine authenticate` atau `ee.Authenticate()` pada notebook.
+> Note: Using the Google Earth Engine API (`earthengine-api`) requires authenticating your GEE account first by running `earthengine authenticate` or `ee.Authenticate()` in a notebook.
 >
-> QGIS digunakan sebagai perangkat lunak eksternal (bukan library Python) untuk sebagian pemrosesan data spasial (elevasi & slope), sehingga perlu diinstal secara terpisah dari https://qgis.org jika ingin mereproduksi tahap tersebut.
+> QGIS is used as an external application (not a Python library) for part of the spatial data processing (elevation & slope), so it needs to be installed separately from https://qgis.org if you want to reproduce that step.
 
-## Struktur Proyek (disarankan)
+## Project Structure (suggested)
 
 ```
-├── data/                  # Dataset cuaca & topografi (mentah dan hasil preprocessing)
-├── notebooks/             # Notebook Jupyter/Colab/Kaggle untuk tiap tahapan
-├── models/                # Model tersimpan (.h5) beserta scaler/encoder (.pkl)
-├── src/                   # Skrip Python (preprocessing, model, evaluasi)
+├── data/                  # Weather & topography datasets (raw and preprocessed)
+├── notebooks/             # Jupyter/Colab/Kaggle notebooks for each pipeline stage
+├── models/                # Saved models (.h5) along with scalers/encoders (.pkl)
+├── src/                   # Python scripts (preprocessing, model, evaluation)
 ├── requirements.txt
 └── README.md
 ```
 
-Sesuaikan struktur di atas dengan struktur folder aktual pada repository.
+Adjust the structure above to match the actual folder layout in your repository.
 
-## Spesifikasi Perangkat
+## Hardware & Software Specifications
 
 **Hardware:**
 - Processor 2.6 GHz
 - RAM 8 GB
 - SSD 512 GB
-- GPU cloud: Tesla P100-PCIE-16GB (Kaggle)
+- Cloud GPU: Tesla P100-PCIE-16GB (Kaggle)
 
 **Software:**
 - Windows 11
@@ -101,10 +101,10 @@ Sesuaikan struktur di atas dengan struktur folder aktual pada repository.
 - GEE Code Editor
 - QGIS
 
-## Kata Kunci
+## Keywords
 
-Prediksi Risiko Banjir; Fusi Data; Kulon Progo; LSTM Attention; Topografi
+Flood Risk Prediction; Data Fusion; Kulon Progo; LSTM Attention; Topography
 
-## Lisensi
+## License
 
-Dokumen ini merupakan hasil skripsi untuk keperluan akademik di Universitas Ahmad Dahlan. Sesuaikan bagian lisensi ini sesuai kebutuhan publikasi repository (misalnya MIT, atau catatan bahwa kode/tulisan hanya untuk keperluan akademik).
+This document is the result of an undergraduate thesis for academic purposes at Universitas Ahmad Dahlan. Adjust this license section as needed for repository publication (e.g. MIT, or a note that the code/writing is for academic purposes only).
