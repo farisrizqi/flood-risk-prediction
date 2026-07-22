@@ -1,9 +1,5 @@
 # Flood Risk Prediction for Kulon Progo Regency Based on Weather and Topography Data Using the LSTM Method
 
-Undergraduate Thesis — Bachelor's Degree Program in Informatics, Faculty of Industrial Technology, Universitas Ahmad Dahlan.
-
-**Author:** Faris Nur Rizqiawan (Student ID: 2200018084)
-
 ## Description
 
 This research builds a flood risk prediction model for Kulon Progo Regency using a **Dual-Input Deep Stacked LSTM** architecture optimized with an **Enhanced Bahdanau Attention** mechanism. The model processes a fusion of temporal (weather) and spatial (topography) data spanning 20 years (2006–2025) to predict rainfall for horizons H+1 through H+7, which is then used to compute a flood risk score and classification for 85 villages.
