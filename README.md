@@ -72,19 +72,6 @@ pip install -r requirements.txt
 >
 > QGIS is used as an external application (not a Python library) for part of the spatial data processing (elevation & slope), so it needs to be installed separately from https://qgis.org if you want to reproduce that step.
 
-## Project Structure (suggested)
-
-```
-├── data/                  # Weather & topography datasets (raw and preprocessed)
-├── notebooks/             # Jupyter/Colab/Kaggle notebooks for each pipeline stage
-├── models/                # Saved models (.h5) along with scalers/encoders (.pkl)
-├── src/                   # Python scripts (preprocessing, model, evaluation)
-├── requirements.txt
-└── README.md
-```
-
-Adjust the structure above to match the actual folder layout in your repository.
-
 ## Hardware & Software Specifications
 
 **Hardware:**
